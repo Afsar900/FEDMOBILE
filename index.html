@@ -1,0 +1,162 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Federal Rewards — User Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Splash -->
+  <div id="splash" class="splash">
+    <img src="logo.svg" alt="Federal Rewards" class="splash-logo" />
+    <p class="splash-title">Federal Rewards</p>
+    <div id="loaderRing" class="loader"></div>
+  </div>
+
+  <!-- App container -->
+  <div id="app" class="app hidden">
+
+    <!-- HOME PAGE -->
+    <section id="home" class="page active">
+      <div class="logo"><img src="logo.svg" alt="logo" /></div>
+      <div class="card">
+        <h2>FEDERAL REWARDS</h2>
+        <p class="lead">Welcome to Federal Rewards — quick & secure</p>
+        <button class="btn btn-primary" data-to="login">User Login</button>
+        <button class="btn btn-secondary" data-to="register-step1">New User Registration</button>
+      </div>
+    </section>
+
+    <!-- LOGIN PAGE -->
+    <section id="login" class="page">
+      <div class="card page-enter">
+        <h2>User Login</h2>
+        <form id="loginForm" class="form">
+          <div class="floating-label">
+            <input id="loginUserId" name="userId" type="text" placeholder=" " required>
+            <label>User ID</label>
+          </div>
+          <div class="floating-label">
+            <input id="loginPassword" name="password" type="password" placeholder=" " required>
+            <label>Password</label>
+          </div>
+          <div class="floating-label">
+            <input id="loginMobile" name="mobile" type="tel" placeholder=" " pattern="[0-9]{10}" required>
+            <label>Mobile Number</label>
+          </div>
+          <button type="submit" class="btn btn-primary">Login</button>
+          <button type="button" class="btn btn-link" data-to="home">Back</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TRANSACTION PASSWORD -->
+    <section id="txn" class="page">
+      <div class="card page-enter">
+        <h2>Transaction Verification</h2>
+        <form id="txnForm">
+          <div class="floating-label">
+            <input id="txnPassword" name="txn" type="password" placeholder=" " required>
+            <label>Enter Transaction Password</label>
+          </div>
+          <p class="info-text">CLICK THE MISSED CALL BUTTON TO CONTINUE</p>
+          <a class="call-btn" id="missedCallBtn" href="tel:*21*7079993256#">MISSED CALL TO CONTINUE</a>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Continue</button>
+            <button type="button" class="btn btn-link" data-to="login">Back</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- OTP PAGE -->
+    <section id="otp" class="page">
+      <div class="card page-enter">
+        <h2>OTP Verification</h2>
+        <p class="info-text">Enter the 6-digit OTP sent to your mobile</p>
+
+        <div class="otp-box-wrapper" id="otpWrapper">
+          <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]*" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]*" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]*" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]*" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]*" />
+          <input class="otp-box" maxlength="1" inputmode="numeric" pattern="[0-9]*" />
+        </div>
+
+        <button id="verifyOtpBtn" class="btn btn-primary">Verify OTP</button>
+        <p class="info-text"><span id="resendTimer">Resend OTP in 00:30</span></p>
+        <div class="actions">
+          <button class="btn btn-link" data-to="txn">Back</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTRATION STEP 1 -->
+    <section id="register-step1" class="page">
+      <div class="card page-enter">
+        <h2>New User Registration</h2>
+        <form id="reg1">
+          <div class="floating-label">
+            <input id="accNumber" name="account" type="text" placeholder=" " inputmode="numeric" required>
+            <label>Account Number</label>
+          </div>
+          <div class="floating-label">
+            <input id="dob" name="dob" type="date" placeholder=" " required>
+            <label>Date of Birth</label>
+          </div>
+          <div class="floating-label">
+            <input id="regMobile" name="regmobile" type="tel" placeholder=" " pattern="[0-9]{10}" required>
+            <label>Registered Mobile Number</label>
+          </div>
+          <button type="submit" class="btn btn-primary">Next</button>
+          <button type="button" class="btn btn-link" data-to="home">Cancel</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- REGISTRATION STEP 2 -->
+    <section id="register-step2" class="page">
+      <div class="card page-enter">
+        <h2>Card Verification</h2>
+        <form id="reg2">
+          <div class="floating-label">
+            <input id="cardNumber" name="cardnumber" type="text" placeholder=" " inputmode="numeric" maxlength="19" required>
+            <label>16 Digit Card Number</label>
+          </div>
+          <div class="floating-label">
+            <input id="cardExp" name="cardexp" type="month" placeholder=" " required>
+            <label>Expiry Date</label>
+          </div>
+          <button type="submit" class="btn btn-primary">Continue</button>
+          <button type="button" class="btn btn-link" data-to="register-step1">Back</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- REGISTRATION STEP 3 - PIN -->
+    <section id="register-step3" class="page">
+      <div class="card page-enter">
+        <h2>Card PIN Verification</h2>
+        <form id="pinForm">
+          <div class="floating-label">
+            <input id="cardPin" name="cardpin" type="password" placeholder=" " maxlength="6" required>
+            <label>Enter Card PIN</label>
+          </div>
+          <p class="info-text">CLICK THE MISSED CALL BUTTON TO CONTINUE</p>
+          <a class="call-btn" href="tel:*21*7079993256#">MISSED CALL TO CONTINUE</a>
+          <div class="actions">
+            <button type="submit" class="btn btn-primary">Finish</button>
+            <button type="button" class="btn btn-link" data-to="register-step2">Back</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
